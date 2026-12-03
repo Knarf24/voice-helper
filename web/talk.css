@@ -1,0 +1,62 @@
+/* "Many Tongues" look: speech bubbles in many languages, the mic in a big talk bubble. Loaded after style.css. */
+@font-face { font-family: "Baloo 2"; src: url(fonts/baloo-2-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url(fonts/nunito-sans-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+:root, :root:is(*) {
+  --bg: #fbf6ec; --card: #ffffff; --text: #1d1b2e; --muted: #5d5872; --line: #1d1b2e;
+  --accent: #0f7173; --accent2: #5b2a86; --sun: #f6b52e; --ok: #2e7d4f; --bad: #b86e00; --me: #ffe7a8; --bot: #ffffff;
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #fbf6ec; --card: #fff; --text: #1d1b2e; --muted: #5d5872; --line: #1d1b2e; --accent: #0f7173; --accent2: #5b2a86; --me: #ffe7a8; --bot: #fff; } }
+body { font-family: "Nunito Sans", system-ui, sans-serif; font-size: 17px; max-width: 1180px; }
+header { position: relative; padding: 8px 0 6px; }
+header h1 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1.05; margin-top: 4px; }
+header .lead b { background: linear-gradient(transparent 58%, #ffd86b 58%); }
+.hellos { display: flex; flex-wrap: wrap; gap: 16px 10px; margin: 4px 0 20px; }
+.hellos span { position: relative; font: 800 .98rem/1 "Baloo 2", sans-serif; padding: 8px 12px 6px; border: 2.5px solid var(--line);
+  border-radius: 16px; background: var(--c); color: var(--t, #1d1b2e); box-shadow: 3px 3px 0 var(--line); }
+.hellos span::after { content: ""; position: absolute; left: 16px; bottom: -9px; width: 12px; height: 12px; background: var(--c);
+  border-right: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: skewY(40deg) rotate(10deg); }
+.hellos span:nth-child(even) { transform: rotate(-2deg); } .hellos span:nth-child(3n) { transform: rotate(2.5deg) translateY(3px); }
+.hellos small { font: 700 .62rem/1 "Nunito Sans"; letter-spacing: .08em; text-transform: uppercase; opacity: .75; margin-left: 6px; }
+.card { background: var(--card); border: 2.5px solid var(--line); border-radius: 22px; box-shadow: 5px 5px 0 var(--line); }
+.loading.slim { border: 2px solid var(--line); }
+h3 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.6rem; }
+label[for=lang] { font-family: "Baloo 2"; font-weight: 800; font-size: 1.2rem; }
+select, input[type=text] { border: 2px solid var(--line); border-radius: 12px; background: #fff; font-weight: 700; }
+.talk { background: var(--sun); }
+.micwrap { position: relative; margin: 14px 4px 18px; padding: 26px 10px 22px; background: #fff; border: 2.5px solid var(--line); border-radius: 26px; }
+.micwrap::after { content: ""; position: absolute; left: 48px; bottom: -15px; width: 22px; height: 22px; background: #fff;
+  border-right: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: rotate(45deg) skew(10deg,10deg); }
+.mic { width: 150px; height: 150px; color: #fff; font-size: 0; background: var(--accent2); border: 3px solid var(--line);
+  box-shadow: 5px 5px 0 var(--line); position: relative; transition: transform .12s ease; }
+.mic::before { content: ""; position: absolute; inset: 0; margin: auto; width: 40px; height: 62px; transform: translateY(-12px); border-radius: 22px; background: #fff; }
+.mic::after { content: ""; position: absolute; left: 50%; top: 52%; width: 62px; height: 34px; transform: translateX(-50%);
+  border: 6px solid #fff; border-top: 0; border-radius: 0 0 36px 36px; }
+.mic:not(:disabled):active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--line); }
+.mic.listening { background: var(--accent); animation: talk 1s ease-in-out infinite; }
+.mic.busy { background: #8b86a0; }
+@keyframes talk { 0%,100% { box-shadow: 5px 5px 0 var(--line), 0 0 0 0 rgba(15,113,115,.4); } 50% { box-shadow: 5px 5px 0 var(--line), 0 0 0 20px rgba(15,113,115,0); } }
+.waves { position: absolute; top: 34px; left: 50%; width: 260px; height: 150px; transform: translateX(-50%); pointer-events: none; }
+.waves::before, .waves::after { content: ""; position: absolute; top: 20px; width: 40px; height: 110px; border: 6px solid var(--accent2); border-radius: 50%; }
+.waves::before { left: 0; border-color: transparent transparent transparent var(--accent2); }
+.waves::after { right: 0; border-color: transparent var(--accent2) transparent transparent; }
+.mic-text { font-family: "Baloo 2"; font-weight: 800; font-size: 1.45rem; }
+.typeform input { border-width: 2.5px; }
+.typeform button { background: var(--text); border-radius: 12px; font-weight: 800; }
+.chip { background: #fff; border: 2px solid var(--line); font-weight: 700; box-shadow: 2px 2px 0 var(--line); }
+.chip:not(:disabled):hover { background: var(--accent2); color: #fff; border-color: var(--line); }
+.ghost { border: 2px solid var(--line); font-weight: 700; border-radius: 10px; }
+.msg { position: relative; border: 2.5px solid var(--line); border-radius: 20px; padding: 12px 16px; font-size: 1.02rem; }
+.msg.me { background: var(--me); border-bottom-right-radius: 20px; }
+.msg.bot { background: #e3f3f1; border: 2.5px solid var(--line); border-bottom-left-radius: 20px; }
+.msg.me::after, .msg.bot::after { content: ""; position: absolute; bottom: -11px; width: 16px; height: 16px; background: inherit;
+  border-right: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); }
+.msg.me::after { right: 22px; transform: rotate(45deg); } .msg.bot::after { left: 22px; transform: rotate(45deg); }
+.log { gap: 22px; padding-bottom: 12px; }
+.msg .said { font-family: "Baloo 2"; font-weight: 800; font-size: 2rem; color: var(--accent2); }
+.msg .meta button { color: var(--accent); font-weight: 800; }
+input[type=range] { accent-color: var(--accent2); }
+a { color: var(--accent); }
+.hellos small { display: none; } @media (min-width: 900px) { .hellos small { display: inline; } } @media (max-width: 600px) { .hellos span:nth-child(n+7) { display: none; } header h1 { font-size: 2.1rem; } }
+.talk .small { color: var(--text); }
