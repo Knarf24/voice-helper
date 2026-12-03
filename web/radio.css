@@ -1,0 +1,68 @@
+/* "Radio Dial" look: a warm valve radio. Languages are stations on a tuning dial; the mic is a speaker grille. Loaded after style.css. */
+@font-face { font-family: "DM Serif Display"; src: url(fonts/dm-serif-display-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url(fonts/familjen-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url(fonts/familjen-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url(fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root, :root:is(*) {
+  --bg: #efe4cf; --card: #fbf5e8; --text: #2b1d12; --muted: #6d5642; --line: #d4c09c;
+  --accent: #1d5a4c; --accent2: #8a5a12; --ok: #2e7d4f; --bad: #9a5b00;
+  --me: #f3e2bd; --bot: #fffaf0; --wood: #5a3720; --wood2: #3d2414; --brass: #c89b3c;
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #efe4cf; --card: #fbf5e8; --text: #2b1d12; --muted: #6d5642; --line: #d4c09c; --accent: #1d5a4c; --accent2: #8a5a12; --me: #f3e2bd; --bot: #fffaf0; } }
+body { font-family: "Familjen Grotesk", system-ui, sans-serif; background: var(--bg)
+  radial-gradient(circle at 1px 1px, rgba(90,55,32,.08) 1px, transparent 1.5px) 0 0/6px 6px; max-width: 1180px; }
+header { background: linear-gradient(180deg, var(--wood), var(--wood2)); color: #f6ead2; border-radius: 22px;
+  padding: 22px 26px 20px; margin-bottom: 18px; box-shadow: inset 0 0 0 4px rgba(200,155,60,.35), 0 10px 26px rgba(61,36,20,.25); }
+header h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 2.5rem; letter-spacing: .01em; margin: 4px 0 6px; }
+header .lead { color: #f1e3c6; max-width: 70ch; }
+header .lead b { color: var(--brass); }
+header .py { color: #d9c29a; }
+.dial { position: relative; height: 54px; border-radius: 10px; margin: 6px 0 12px; overflow: hidden;
+  background: linear-gradient(180deg, #f9eccb, #ead39f); box-shadow: inset 0 2px 6px rgba(0,0,0,.35); color: var(--wood2); }
+.dial .scale { position: absolute; inset: 0 0 auto 0; height: 16px;
+  background: repeating-linear-gradient(90deg, var(--wood2) 0 1px, transparent 1px 12px),
+              repeating-linear-gradient(90deg, var(--wood2) 0 2px, transparent 2px 60px);
+  background-size: auto 9px, auto 16px; background-repeat: repeat-x; opacity: .7; }
+.dial .stations { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: space-around;
+  font: 600 .78rem/1 "Familjen Grotesk", sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.dial .stations span:nth-child(n+6) { display: none; }
+@media (min-width: 700px) { .dial .stations span:nth-child(n+6) { display: inline; } }
+.dial .needle { position: absolute; top: 0; bottom: 0; left: 31%; width: 3px;
+  background: var(--accent); box-shadow: 0 0 8px rgba(29,90,76,.8); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 2px 0 var(--line); }
+h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 1.5rem; }
+label[for=lang] { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
+select, input[type=text] { background: #fffdf6; border-color: var(--line); border-radius: 10px; }
+.mic { width: 168px; height: 168px; color: transparent; font-size: 0; border: 6px solid var(--brass);
+  background: radial-gradient(circle, var(--wood2) 0 2.2px, transparent 2.6px) 0 0/11px 11px, radial-gradient(circle at 35% 30%, #7a4c2b, var(--wood2));
+  box-shadow: 0 0 0 8px var(--card), 0 0 0 10px var(--line), 0 12px 24px rgba(61,36,20,.35); position: relative; }
+.mic::after { content: "TAP TO TALK"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  background: var(--brass); color: var(--wood2); font: 700 .7rem/1 "Familjen Grotesk"; letter-spacing: .12em; padding: 7px 10px; border-radius: 99px; white-space: nowrap; }
+.mic.listening { background: radial-gradient(circle, #0e2f27 0 2.2px, transparent 2.6px) 0 0/11px 11px, radial-gradient(circle at 35% 30%, #2a7a66, var(--accent));
+  animation: glow 1.2s ease-in-out infinite; }
+.mic.listening::after { content: "ON AIR"; background: #f3e2bd; }
+.mic.busy { filter: saturate(.3); }
+@keyframes glow { 50% { box-shadow: 0 0 0 8px var(--card), 0 0 0 22px rgba(29,90,76,.25), 0 12px 24px rgba(61,36,20,.35); } }
+.mic-text { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 1.3rem; }
+.typeform button, .chip:hover { background: var(--accent); }
+.typeform button { border-radius: 10px; }
+.chip { background: #fffaf0; border-color: var(--line); font-weight: 600; }
+.chip:not(:disabled):hover { color: #fff; border-color: var(--accent); }
+.ghost { border-color: var(--line); }
+.msg { border-radius: 14px; }
+.msg.me { background: var(--me); border: 1px solid #e2c88f; }
+.msg.bot { background: var(--bot); border-left: 4px solid var(--accent); }
+.msg::before { display: block; font: 700 .68rem/1 "Familjen Grotesk"; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; color: var(--muted); }
+.msg.me::before { content: "You said"; }
+.msg.bot::before { content: "Helper replies"; color: var(--accent); }
+.msg .said { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 1.7rem; color: var(--accent2); }
+input[type=range] { accent-color: var(--accent); }
+.loading.slim { background: var(--wood2); color: #f6ead2; border-color: var(--brass); }
+@media (max-width: 699px) {
+  header { padding: 16px 16px 14px; }
+  header h1 { font-size: 2rem; line-height: 1.1; }
+  .dial { height: 46px; }
+  .dial .stations { font-size: .66rem; letter-spacing: .05em; }
+  .dial .stations span:nth-child(n+5) { display: none; }
+  .dial .needle { left: 26%; }
+}

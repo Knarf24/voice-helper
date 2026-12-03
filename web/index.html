@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multilingual Voice Helper</title>
   <meta name="description" content="Ask a question out loud in your own language and hear the answer: facts from Wikipedia, weather, sums, the time, and translations. Written in Python, running in your browser.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%233d2414' stroke='%23c89b3c' stroke-width='8'/><g fill='%23c89b3c'><circle cx='35' cy='35' r='5'/><circle cx='50' cy='35' r='5'/><circle cx='65' cy='35' r='5'/><circle cx='35' cy='50' r='5'/><circle cx='50' cy='50' r='5'/><circle cx='65' cy='50' r='5'/><circle cx='35' cy='65' r='5'/><circle cx='50' cy='65' r='5'/><circle cx='65' cy='65' r='5'/></g></svg>">
+  <meta name="theme-color" content="#3d2414">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="radio.css">
 </head>
 <body>
   <header>
+    <div class="dial" aria-hidden="true"><div class="scale"></div><div class="needle"></div><div class="stations"><span>English</span><span>isiZulu</span><span>Afrikaans</span><span>Kiswahili</span><span>Français</span><span>isiXhosa</span><span>Sesotho</span><span>chiShona</span><span>Português</span></div></div>
     <h1>🎙️ Multilingual Voice Helper</h1>
     <p class="lead">Many people can't easily type, read small print, or use English-only search. Here you <b>ask out loud in
       your own language</b> (isiZulu, isiXhosa, Afrikaans, Swahili, French and more) and <b>hear the answer</b> in that language:
