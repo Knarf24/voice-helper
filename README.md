@@ -39,6 +39,17 @@ Built by combining four GeeksforGeeks Python projects:
    language's voice. If your device has no voice for a language, the answer is shown as text instead of being
    mispronounced by an English voice.
 
+## How it fits together
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/architecture-dark.svg">
+  <img src="docs/architecture/architecture-light.svg" alt="Architecture diagram of the Multilingual Voice Helper: the browser turns speech into text, the page sends it to helper.py in Pyodide, which translates with MyMemory, looks things up on Wikipedia or Open-Meteo, and the page reads the answer aloud with the browser's voices." width="640">
+</picture>
+
+The browser turns your speech into text and the page passes it to `helper.py`, which runs in the browser through Pyodide. The Python translates, works out what you asked, calls the free lookup services and sends back the answer for the browser to read aloud.
+Every box is linked to the code it describes in the [interactive version](https://frank-ncube-portfolio.vercel.app/architecture/voice-helper.html).
+The diagram was made with [Archify](https://github.com/tt-a1i/archify) from `docs/architecture/architecture.archify.json`, checked against commit `b84f01a`.
+
 ## Files
 
 | File | What it is |
