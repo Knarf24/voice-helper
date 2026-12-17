@@ -19,14 +19,9 @@ You can also type, and there are one-tap examples. The helper's brain is written
 browser** with [Pyodide](https://pyodide.org); listening and speaking use the browser's built-in voice (Web Speech API).
 It is hosted free on GitHub Pages and needs no API keys.
 
-Built by combining four GeeksforGeeks Python projects:
+## Tools used
 
-| GeeksforGeeks project | What it does here |
-|---|---|
-| [Speech Recognition using Google Speech API](https://www.geeksforgeeks.org/python/speech-recognition-in-python-using-google-speech-api/) | Turns your speech into text in the language you picked (browser speech recognition; `SpeechRecognition` in `desktop.py`) |
-| [Voice Search Wikipedia](https://www.geeksforgeeks.org/python/voice-search-wikipedia-using-python/) | Finds the best Wikipedia article and reads its first sentences |
-| [Language Translator using Google API](https://www.geeksforgeeks.org/python/language-translator-using-google-api-in-python/) | Translates your question to English and the answer back (free MyMemory API) |
-| [Text To Speech with pyttsx3](https://www.geeksforgeeks.org/python/python-text-to-speech-pyttsx-module/) | Reads the answer aloud with a voice for your language (browser voices; `pyttsx3` in `desktop.py`) |
+Python (running in the browser with Pyodide), JavaScript, the browser's Web Speech API, the MyMemory translator, Wikipedia and Open-Meteo, with SpeechRecognition and pyttsx3 for the desktop version.
 
 ## How it works
 

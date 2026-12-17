@@ -5,7 +5,7 @@
     python desktop.py --type     # type questions instead of speaking
 
 Optional: pip install SpeechRecognition pyttsx3 (and PyAudio for the microphone).
-Without them it falls back to typing and printing, like the GeeksforGeeks originals' console mode.
+Without them it falls back to typing and printing.
 """
 import argparse
 import asyncio
@@ -26,7 +26,7 @@ async def get_json(url: str) -> dict:
 def make_listener(lang_tag: str, typed: bool):
     if not typed:
         try:
-            import speech_recognition as sr  # GeeksforGeeks: Speech Recognition using Google Speech API
+            import speech_recognition as sr
             rec, mic = sr.Recognizer(), sr.Microphone()
 
             def listen():
@@ -46,7 +46,7 @@ def make_listener(lang_tag: str, typed: bool):
 
 def make_speaker():
     try:
-        import pyttsx3  # GeeksforGeeks: Text To Speech with pyttsx3
+        import pyttsx3
         engine = pyttsx3.init()
 
         def say(part):
